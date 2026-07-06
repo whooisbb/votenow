@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Hasil Voting - VoteNow Admin</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root { --primary-blue: #0d6efd; --bg-light: #f4f7fa; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-light); color: #1e293b; }
+        
+        .navbar-admin { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 1rem 0; }
+        .stat-card { border-radius: 20px; border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-5px); }
+        
+        .progress { height: 12px; border-radius: 10px; background-color: #e2e8f0; }
+        .progress-bar { border-radius: 10px; }
+        
+        .winner-badge { font-size: 2rem; }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-admin sticky-top">
+        <div class="container">
+            <span class="navbar-brand fw-bold text-primary"><i class="bi bi-pie-chart-fill me-2"></i>VoteNow Analytics</span>
+            <a href="/admin/dashboard" class="btn btn-outline-primary rounded-pill px-4 fw-bold">Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+        
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h2 class="fw-800">Hasil Perolehan Suara</h2>
+                <p class="text-muted">Ringkasan real-time hasil pemilihan kandidat.</p>
+            </div>
+            <a href="/admin/export-excel" class="btn btn-success rounded-pill px-4 py-2 shadow-sm fw-bold">
+                <i class="bi bi-file-earmark-spreadsheet me-2"></i> Export Data
+            </a>
+        </div>
+
+        <!-- Podiums -->
+        <div class="row g-4 mb-5">
+            {% for i in range(3) %}
+            {% if ranking[i] %}
+            <div class="col-md-4">
+                <div class="card stat-card h-100 p-4 text-center">
+                    <div class="winner-badge mb-3">
+                        {% if i == 0 %}<i class="bi bi-trophy-fill text-warning"></i>{% elif i == 1 %}<i class="bi bi-medal-fill text-secondary"></i>{% else %}<i class="bi bi-award-fill text-danger"></i>{% endif %}
+                    </div>
+                    <h5 class="fw-bold">{{ ranking[i].name }}</h5>
+                    <h2 class="display-6 fw-extrabold text-primary my-2">{{ ranking[i].votes }}</h2>
+                    <small class="text-uppercase text-muted fw-bold tracking-widest">Suara Masuk</small>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="row g-4">
+            <!-- Detail & Charts -->
+            <div class="col-lg-6">
+                <div class="card stat-card p-4 h-100">
+                    <h5 class="fw-bold mb-4">Statistik Kandidat</h5>
+                    {% for kandidat in ranking %}
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold">{{ kandidat.name }}</span>
+                            <span class="text-primary fw-bold">{{ kandidat.votes }}</span>
+                        </div>
+                        <div class="progress">
+                            {% set percentage = (kandidat.votes / total_votes * 100) if total_votes > 0 else 0 %}
+                            <div class="progress-bar bg-primary" style="width: {{ percentage }}%"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card stat-card p-4 h-100">
+                    <h5 class="fw-bold mb-4">Visualisasi Data</h5>
+                    <div class="d-flex justify-content-center">
+                        <div style="width: 300px;">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const data = {
+            labels: [{% for k in ranking %}"{{ k.name }}",{% endfor %}],
+            datasets: [{
+                data: [{% for k in ranking %}{{ k.votes }},{% endfor %}],
+                backgroundColor: ['#0d6efd', '#ffc107', '#dc3545', '#198754', '#6c757d']
+            }]
+        };
+
+        new Chart(document.getElementById("pieChart"), {
+            type: "doughnut",
+            data: data,
+            options: { plugins: { legend: { position: 'bottom' } } }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Audit Voting - VoteNow Admin</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --bg-light: #f4f7fa;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .navbar-admin {
+            background-color: var(--primary-blue);
+            padding: 1rem 0;
+        }
+
+        /* Modern Table Style */
+        .card-audit {
+            background: #ffffff;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            overflow: hidden;
+        }
+
+        .table-audit thead th {
+            background-color: #f8fafc;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .table-audit tbody td {
+            padding: 1.25rem 1.5rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .timestamp-badge {
+            font-family: 'Courier New', monospace;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .voter-identity {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark navbar-admin shadow-sm sticky-top">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1 fw-bold tracking-tight">
+                <i class="bi bi-shield-lock-fill me-2 text-warning"></i>VoteNow Admin
+            </span>
+            <a href="/admin/dashboard" class="btn btn-light btn-sm rounded-pill px-4 fw-bold shadow-sm">
+                <i class="bi bi-arrow-left-circle-fill me-1"></i> Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+        
+        <!-- Header & Action -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-800 text-dark mb-1">Riwayat Log Voting</h2>
+                <p class="text-muted mb-0">Catatan kronologis aktivitas pemilihan.</p>
+            </div>
+            <a href="/admin/export-logs" class="btn btn-success rounded-pill px-4 py-2 fw-bold shadow-sm">
+                <i class="bi bi-file-earmark-spreadsheet-fill me-2"></i> Export Excel
+            </a>
+        </div>
+
+        <!-- Log Table -->
+        <div class="card card-audit">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-audit table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th><i class="bi bi-clock me-1"></i> Waktu Kejadian</th>
+                                <th><i class="bi bi-person-badge me-1"></i> Identitas Pemilih</th>
+                                <th><i class="bi bi-person-check me-1"></i> Pilihan Kandidat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in logs %}
+                            <tr>
+                                <td>
+                                    <span class="timestamp-badge">
+                                        <i class="bi bi-calendar-event me-1"></i> {{ log.timestamp }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2 me-3">
+                                            <i class="bi bi-person-fill"></i>
+                                        </div>
+                                        <span class="voter-identity">{{ log.voter }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2 rounded-pill">
+                                        <i class="bi bi-check2-all me-1"></i> {{ log.candidate }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center py-5 text-muted">
+                                    <i class="bi bi-inbox fs-1 d-block mb-3 opacity-50"></i>
+                                    Data log masih kosong.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

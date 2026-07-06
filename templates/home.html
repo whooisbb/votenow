@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteNow - Platform E-Voting Resmi</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS & Bootstrap Icons (Penting untuk visual icon) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --primary-light: #e7f1ff;
+            --primary-dark: #0a58ca;
+            --bg-light: #f8fafc;
+            --text-dark: #0f172a;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Hero Banner Premium */
+        .hero-premium {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1e40af 100%);
+            border-radius: 30px;
+            padding: 5rem 2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(13, 110, 253, 0.15);
+        }
+
+        /* Dekorasi Lingkaran Abstrak di Hero */
+        .hero-premium::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 250px;
+            height: 250px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        /* Stats Card (Counter) */
+        .stat-card {
+            border: none;
+            border-radius: 16px;
+            background: #ffffff;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(13, 110, 253, 0.08);
+        }
+
+        /* Langkah Memilih Badge Icon */
+        .step-icon-box {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-light);
+            color: var(--primary-blue);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Luxury Candidate Card */
+        .candidate-luxury-card {
+            border: none;
+            border-radius: 24px;
+            overflow: hidden;
+            background: #ffffff;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+        }
+        .candidate-luxury-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(13, 110, 253, 0.15) !important;
+        }
+
+        .img-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .candidate-img {
+            height: 350px;
+            object-fit: cover;
+            width: 100%;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .candidate-luxury-card:hover .candidate-img {
+            transform: scale(1.05);
+        }
+
+        /* Label Nomor Urut Paslon */
+        .candidate-idx {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary-blue);
+            padding: 8px 18px;
+            border-radius: 99px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            z-index: 2;
+        }
+
+        .info-box {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--primary-blue);
+            padding: 14px 18px;
+            border-radius: 0 16px 16px 0;
+        }
+
+        .btn-premium-primary {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-weight: 700;
+            padding: 14px;
+            transition: all 0.3s ease;
+        }
+        .btn-premium-primary:hover {
+            background: var(--primary-dark);
+            color: white;
+            box-shadow: 0 10px 25px rgba(13, 110, 253, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR (Sinkron dengan Sistem Dashboard) -->
+    <nav class="navbar navbar-dark bg-primary shadow-sm py-3 sticky-top">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1 fw-bold"><i class="bi bi-box-seam-fill me-2"></i>VoteNow</span>
+            <div class="d-flex gap-2">
+                <a href="/login" class="btn btn-light btn-sm px-4 fw-semibold shadow-sm rounded-pill">
+                    Login Portal
+                </a>
+                <a href="https://wa.me/6285135145739" target="_blank" class="btn btn-warning btn-sm px-4 fw-semibold shadow-sm text-dark rounded-pill">
+                    <i class="bi bi-whatsapp me-1"></i>Register
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTAINER UTAMA -->
+    <div class="container mt-5">
+        
+        <!-- HERO BANNER -->
+        <div class="hero-premium text-center mb-5">
+            <div class="row justify-content-center position-relative" style="z-index: 2;">
+                <div class="col-lg-8">
+                    <span class="badge bg-white text-primary rounded-pill px-3 py-2 mb-3 fw-700 shadow-sm text-uppercase tracking-wider" style="font-size: 0.75rem;">
+                        <i class="bi bi-shield-check me-1"></i> Terenkripsi & Independen
+                    </span>
+                    <h1 class="display-4 fw-800 mb-3" style="letter-spacing: -1.5px;">Pemilihan Ketua SUKU</h1>
+                    <p class="lead text-white-50 mb-0 fs-6 px-md-5">
+                        Satu akun, satu suara, untuk satu perubahan besar. Gunakan hak suara Anda dengan cerdas melalui bilik suara digital terpercaya.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEKSI STATISTIK JAMINAN AMAN (Biar Gak Monoton) -->
+        <div class="row g-3 mb-5 text-center text-md-start">
+            <div class="col-md-4">
+                <div class="card stat-card p-4 h-100 d-flex flex-row align-items-center gap-3">
+                    <div class="step-icon-box flex-shrink-0"><i class="bi bi-person-check-fill"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-0">1 User = 1 Vote</h5>
+                        <p class="text-muted small mb-0">Sistem validasi NIM ketat ganda.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stat-card p-4 h-100 d-flex flex-row align-items-center gap-3">
+                    <div class="step-icon-box flex-shrink-0"><i class="bi bi-lightning-charge-fill"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-0">Real-Time Hitung</h5>
+                        <p class="text-muted small mb-0">Hasil akumulasi instan & akurat.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stat-card p-4 h-100 d-flex flex-row align-items-center gap-3">
+                    <div class="step-icon-box flex-shrink-0"><i class="bi bi-lock-fill"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-0">Privasi Terjamin</h5>
+                        <p class="text-muted small mb-0">Pilihan Anda sepenuhnya rahasia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEKSI ALUR CARA MEMILIH -->
+        <div class="card border-0 rounded-4 p-4 mb-5 bg-white shadow-sm">
+            <h5 class="fw-bold text-dark mb-4"><i class="bi bi-info-circle-fill text-primary me-2"></i>3 Langkah Mudah Memberikan Suara</h5>
+            <div class="row g-4 text-center text-md-start">
+                <div class="col-md-4">
+                    <div class="d-md-flex gap-3">
+                        <div class="fw-extrabold text-primary display-6 mb-2 mb-md-0 opacity-20">01</div>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-1">Masuk ke Akun</h6>
+                            <p class="text-muted small mb-0">Gunakan NIM dan Password terdaftar Anda di halaman login.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-md-flex gap-3">
+                        <div class="fw-extrabold text-primary display-6 mb-2 mb-md-0 opacity-20">02</div>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-1">Pelajari Visi & Misi</h6>
+                            <p class="text-muted small mb-0">Baca seksama program kerja para calon ketua di bawah ini.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-md-flex gap-3">
+                        <div class="fw-extrabold text-primary display-6 mb-2 mb-md-0 opacity-20">03</div>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-1">Klik Vote & Selesai</h6>
+                            <p class="text-muted small mb-0">Satu klik Anda akan langsung tercatat permanen di server.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEKSI UTAMA: DAFTAR KANDIDAT -->
+        <div class="border-bottom pb-2 mb-4 d-flex justify-content-between align-items-end">
+            <div>
+                <h3 class="fw-800 text-dark mb-1">Kandidat Ketua Suku</h3>
+                <p class="text-muted small mb-0">Pilihlah berdasarkan kapabilitas dan program kerja terbaik mereka.</p>
+            </div>
+            <span class="badge bg-primary px-3 py-2 rounded-pill small d-none d-md-inline-block">
+                Mode Pemilihan Aktif
+            </span>
+        </div>
+
+        <!-- GRID KANDIDAT -->
+        <div class="row g-4 mb-5">
+            {% for candidate in candidates %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card candidate-luxury-card h-100 shadow-sm">
+                    
+                    <!-- Image Wrapper -->
+                    <div class="img-wrapper">
+                        <div class="candidate-idx">
+                            PASLON 0{{ loop.index }}
+                        </div>
+                        {% if candidate.foto %}
+                            <img src="{{ url_for('static', filename='uploads/' + candidate.foto) }}" 
+                                 class="candidate-img" 
+                                 alt="Foto {{ candidate.nama }}">
+                        {% else %}
+                            <div class="d-flex flex-column align-items-center justify-content-center text-muted bg-light" style="height: 350px;">
+                                <i class="bi bi-person-bounding-box display-4"></i>
+                                <span class="small mt-2">Foto Belum Diunggah</span>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="card-body p-4 d-flex flex-column">
+                        <h4 class="fw-700 text-dark text-center mb-4 pb-2 border-bottom">
+                            {{ candidate.nama }}
+                        </h4>
+                        
+                        <!-- Box Visi -->
+                        <div class="info-box mb-3">
+                            <span class="text-uppercase tracking-wider fw-800 text-primary small d-block mb-1"><i class="bi bi-geo-alt-fill me-1"></i> Visi</span>
+                            <p class="text-muted small mb-0 lh-base">
+                                {{ candidate.visi }}
+                            </p>
+                        </div>
+
+                        <!-- Box Misi -->
+                        <div class="info-box mb-4 flex-grow-1">
+                            <span class="text-uppercase tracking-wider fw-800 text-primary small d-block mb-1"><i class="bi bi-list-check me-1"></i> Misi</span>
+                            <p class="text-muted small mb-0 lh-base">
+                                {{ candidate.misi }}
+                            </p>
+                        </div>
+
+                        <!-- Action Button -->
+                        <div class="mt-auto">
+                            <a href="/login" class="btn btn-premium-primary w-100 shadow-sm text-uppercase tracking-wider small">
+                                <i class="bi bi-check2-circle me-2"></i>Berikan Suara
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            {% else %}
+            <!-- State Kosong -->
+            <div class="col-12">
+                <div class="text-center py-5 bg-white rounded-4 shadow-sm border-0">
+                    <i class="bi bi-folder-x text-muted display-3 d-block mb-3"></i>
+                    <h5 class="text-dark fw-bold mb-1">Belum Ada Kandidat Resmi</h5>
+                    <p class="text-muted small mb-0">Panitia pemilihan belum mendaftarkan paslon untuk periode ini.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

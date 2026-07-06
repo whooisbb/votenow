@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Kandidat - VoteNow Admin</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --bg-light: #f4f7fa;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* Navbar Styling */
+        .navbar-admin {
+            background-color: var(--primary-blue);
+            padding: 1rem 0;
+        }
+
+        /* Premium Card */
+        .premium-card {
+            background: #ffffff;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+        .card-header-premium {
+            background-color: transparent;
+            border-bottom: 1px solid #f1f5f9;
+            padding: 1.5rem 2rem;
+        }
+        .card-body-premium {
+            padding: 2rem;
+        }
+
+        /* Form Controls */
+        .form-control {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+            background-color: #f8fafc;
+        }
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+            background-color: #ffffff;
+        }
+        .form-label {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Current Image Preview */
+        .current-photo-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        .current-photo {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 3px solid #ffffff;
+        }
+        .photo-badge {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            background: var(--primary-blue);
+            color: white;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR PREMIUM -->
+    <nav class="navbar navbar-dark navbar-admin shadow-sm sticky-top">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1 fw-bold tracking-tight">
+                <i class="bi bi-shield-lock-fill me-2 text-warning"></i>VoteNow Admin
+            </span>
+            <a href="/admin/candidates" class="btn btn-light btn-sm rounded-pill px-4 fw-bold shadow-sm">
+                <i class="bi bi-arrow-left-circle-fill me-1"></i> Batal & Kembali
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+        
+        <!-- Form Container (Dibatasi lebarnya agar lebih rapi di tengah) -->
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                
+                <div class="mb-4 text-center">
+                    <h2 class="fw-800 text-dark mb-1">Update Profil Kandidat</h2>
+                    <p class="text-muted small">Perbarui informasi visi, misi, atau foto paslon yang terdaftar.</p>
+                </div>
+
+                <div class="card premium-card">
+                    <div class="card-header-premium d-flex align-items-center">
+                        <div class="bg-warning bg-opacity-10 text-warning p-2 rounded-3 me-3">
+                            <i class="bi bi-pencil-square fs-5"></i>
+                        </div>
+                        <h5 class="mb-0 text-dark fw-bold">Form Edit Data</h5>
+                    </div>
+
+                    <div class="card-body-premium">
+                        <form method="POST" enctype="multipart/form-data">
+                            
+                            <!-- Preview Foto Saat Ini -->
+                            {% if candidate.foto %}
+                            <div class="text-center mb-5 pb-3 border-bottom">
+                                <div class="current-photo-wrapper mb-2">
+                                    <img src="{{ url_for('static', filename='uploads/' + candidate.foto) }}" 
+                                         alt="Foto {{ candidate.nama }}" 
+                                         class="current-photo">
+                                    <div class="photo-badge">
+                                        <i class="bi bi-camera-fill"></i>
+                                    </div>
+                                </div>
+                                <h6 class="fw-bold text-dark mt-2 mb-0">{{ candidate.nama }}</h6>
+                                <p class="text-muted small mb-0">Foto Profil Saat Ini</p>
+                            </div>
+                            {% endif %}
+
+                            <div class="row g-4">
+                                <!-- Nama Lengkap -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold"><i class="bi bi-person me-1"></i> Nama Lengkap Kandidat</label>
+                                    <input type="text" name="nama" class="form-control" value="{{ candidate.nama }}" placeholder="Nama kandidat" required>
+                                </div>
+
+                                <!-- Upload Foto Baru -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold"><i class="bi bi-cloud-upload me-1"></i> Ganti Foto (Opsional)</label>
+                                    <input type="file" name="foto" class="form-control" accept=".jpg,.jpeg,.png">
+                                    <div class="form-text text-muted small mt-1"><i class="bi bi-info-circle"></i> Biarkan kosong jika tidak ingin mengubah foto.</div>
+                                </div>
+
+                                <!-- Visi -->
+                                <div class="col-12">
+                                    <label class="form-label fw-bold"><i class="bi bi-geo-alt me-1"></i> Visi Kandidat</label>
+                                    <textarea name="visi" class="form-control" rows="4" placeholder="Tuliskan visi kandidat..." required>{{ candidate.visi }}</textarea>
+                                </div>
+
+                                <!-- Misi -->
+                                <div class="col-12">
+                                    <label class="form-label fw-bold"><i class="bi bi-list-check me-1"></i> Misi Kandidat</label>
+                                    <textarea name="misi" class="form-control" rows="4" placeholder="Jabarkan misi kandidat..." required>{{ candidate.misi }}</textarea>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="d-flex justify-content-end gap-3 mt-5 pt-3 border-top">
+                                <a href="/admin/candidates" class="btn btn-light px-4 py-2 fw-bold text-muted border rounded-3">
+                                    Batal
+                                </a>
+                                <button type="submit" class="btn btn-primary px-4 py-2 shadow-sm fw-bold rounded-3">
+                                    <i class="bi bi-check-circle-fill me-2"></i> Simpan Perubahan
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
